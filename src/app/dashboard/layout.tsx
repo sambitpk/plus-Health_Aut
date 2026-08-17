@@ -25,15 +25,18 @@ import {
   UserPlus,
   ShieldAlert,
   Plus,
+  Menu,
+  X,
 } from "lucide-react";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { currentPersona, switchPersona, patients, selectedPatientId, selectPatient, selectedPatient, addNewPatient, logout } = useApp();
-  const [showPersonaMenu, setShowPersonaMenu] = useState(false);
+
   const [showPatientMenu, setShowPatientMenu] = useState(false);
   const [showNewPatientModal, setShowNewPatientModal] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // New Patient Form State
   const [patientName, setPatientName] = useState("");
@@ -70,7 +73,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     logout();
     router.push("/login");
   };
-
 
   const getNavItemsForPersona = (roleId: RoleType) => {
     switch (roleId) {
@@ -130,18 +132,23 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   const navItems = getNavItemsForPersona(currentPersona.id);
 
-
-
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans">
       {/* Top Header */}
-      <header className="h-16 border-b border-slate-200/90 px-6 flex items-center justify-between glass-header fixed top-0 left-0 right-0 z-40 bg-white/90">
-        {/* Left: Brand Logo & Patient Selector */}
-        <div className="flex items-center space-x-6">
-          <Link href="/dashboard" className="flex items-center space-x-3 group">
-            {/* Official Brand Logo */}
-            <img src="/logo.png" alt="plus+" className="h-8 w-auto object-contain group-hover:scale-105 transition-transform" />
-            <div className="border-l border-slate-200 pl-2.5">
+      <header className="h-16 border-b border-slate-200/90 px-4 sm:px-6 flex items-center justify-between glass-header fixed top-0 left-0 right-0 z-40 bg-white/90">
+        {/* Left: Hamburger Toggle (Mobile) + Brand Logo & Patient Selector */}
+        <div className="flex items-center space-x-3 sm:space-x-6">
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="lg:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            aria-label="Toggle Navigation Drawer"
+          >
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+
+          <Link href="/dashboard" className="flex items-center space-x-2.5 group">
+            <img src="/logo.png" alt="plus+" className="h-7 sm:h-8 w-auto object-contain group-hover:scale-105 transition-transform" />
+            <div className="border-l border-slate-200 pl-2 hidden sm:block">
               <span className="text-xs font-extrabold tracking-tight text-slate-900 block leading-none">HEALTH</span>
               <span className="text-[9px] text-teal-700 font-bold uppercase tracking-wider block mt-0.5">Autism Centre of Excellence</span>
             </div>
@@ -151,15 +158,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="relative">
             <button
               onClick={() => setShowPatientMenu(!showPatientMenu)}
-              className="flex items-center space-x-2 bg-slate-100/90 border border-slate-200 hover:border-teal-400 px-3 py-1.5 rounded-lg text-xs transition-colors shadow-2xs"
+              className="flex items-center space-x-1.5 sm:space-x-2 bg-slate-100/90 border border-slate-200 hover:border-teal-400 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs transition-colors shadow-2xs"
             >
-              <Users className="w-3.5 h-3.5 text-teal-600" />
-              <span className="text-slate-500 font-medium">Patient:</span>
-              <span className="font-bold text-slate-900">{selectedPatient.name}</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 font-mono font-bold border border-teal-200">
+              <Users className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+              <span className="text-slate-500 font-medium hidden sm:inline">Patient:</span>
+              <span className="font-bold text-slate-900 truncate max-w-[90px] sm:max-w-none">{selectedPatient.name}</span>
+              <span className="text-[10px] px-1 rounded bg-teal-50 text-teal-700 font-mono font-bold border border-teal-200 hidden md:inline">
                 {selectedPatient.uhid}
               </span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             </button>
 
             {showPatientMenu && (
@@ -186,28 +193,29 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </div>
             )}
           </div>
-          {/* Register New Patient Button (Only visible for clinical / admin staff) */}
+
+          {/* Register New Patient Button */}
           {currentPersona.id !== "parent" && (
             <button
               onClick={() => setShowNewPatientModal(true)}
-              className="flex items-center space-x-1.5 bg-teal-600 hover:bg-teal-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition-colors shadow-2xs"
+              className="hidden md:flex items-center space-x-1.5 bg-teal-600 hover:bg-teal-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition-colors shadow-2xs shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Register New Patient</span>
+              <span>Register Patient</span>
             </button>
           )}
         </div>
 
-        {/* Right: Authenticated Persona Badge + Search + Logout */}
-        <div className="flex items-center space-x-3">
-          {/* User Profile Badge (No manual dropdown) */}
-          <div className="flex items-center space-x-2.5 bg-slate-100/90 border border-slate-200 px-3 py-1.5 rounded-full text-xs shadow-2xs">
+        {/* Right: Authenticated Persona Badge + Logout */}
+        <div className="flex items-center space-x-2 sm:space-x-3">
+          {/* User Profile Badge */}
+          <div className="flex items-center space-x-2 bg-slate-100/90 border border-slate-200 px-2.5 sm:px-3 py-1.5 rounded-full text-xs shadow-2xs">
             <img
               src={currentPersona.avatar}
               alt={currentPersona.name}
-              className="w-6 h-6 rounded-full object-cover border border-slate-200 shrink-0"
+              className="w-5 sm:w-6 h-5 sm:h-6 rounded-full object-cover border border-slate-200 shrink-0"
             />
-            <div className="text-left">
+            <div className="text-left hidden sm:block">
               <span className="font-bold text-slate-900 block leading-tight text-[11px]">
                 {currentPersona.name}
               </span>
@@ -217,35 +225,22 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
           </div>
 
-          <div className="relative hidden md:block">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-            <input
-              type="text"
-              placeholder="Search EMR, ICD-11, goals..."
-              className="bg-slate-100/80 border border-slate-200 rounded-xl text-xs text-slate-800 pl-9 pr-4 py-2 w-44 focus:outline-none focus:border-teal-500 focus:bg-white transition-colors"
-            />
-          </div>
-
-          <button className="w-9 h-9 rounded-xl bg-slate-100/80 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 relative transition-colors">
-            <Bell className="w-4 h-4" />
-            <span className="w-2 h-2 rounded-full bg-rose-500 absolute top-2 right-2" />
-          </button>
-
           {/* Direct Sign Out Button */}
           <button
             onClick={handleLogout}
-            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 font-bold text-xs transition-colors"
+            className="flex items-center space-x-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 font-bold text-xs transition-colors"
             title="Sign Out"
           >
+            <LogOut className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Logout</span>
           </button>
         </div>
       </header>
 
-      {/* Body: Sidebar + Main Content */}
-      <div className="flex pt-16 min-h-screen">
-        {/* Left Sidebar */}
-        <aside className="w-64 border-r border-slate-200 bg-white fixed left-0 top-16 bottom-0 z-30 hidden lg:flex flex-col justify-between p-4 overflow-y-auto">
+      {/* Main Body Layout */}
+      <div className="flex flex-1 pt-16 relative">
+        {/* Desktop Sidebar (lg:flex) */}
+        <aside className="w-64 border-r border-slate-200/90 bg-white fixed top-16 bottom-0 left-0 z-30 p-4 hidden lg:flex flex-col justify-between overflow-y-auto">
           <div className="space-y-1">
             <div className="text-[10px] uppercase font-extrabold text-teal-800 px-3 py-2 tracking-wider">
               Care Journey Modules
@@ -294,8 +289,99 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
         </aside>
 
+        {/* Mobile Navigation Drawer (Overlay on lg:hidden) */}
+        {isMobileMenuOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden flex">
+            {/* Backdrop */}
+            <div
+              className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
+
+            {/* Slide-Over Drawer Content */}
+            <div className="relative bg-white w-72 max-w-full h-full p-5 flex flex-col justify-between z-10 shadow-2xl overflow-y-auto">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div className="flex items-center space-x-2">
+                    <img src="/logo.png" alt="plus+" className="h-6 w-auto" />
+                    <span className="text-xs font-extrabold text-slate-900 uppercase tracking-tight">PLUS+ HEALTH</span>
+                  </div>
+                  <button
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Mobile User Profile Header */}
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center space-x-3 text-xs">
+                  <img
+                    src={currentPersona.avatar}
+                    alt={currentPersona.name}
+                    className="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0"
+                  />
+                  <div>
+                    <span className="font-extrabold text-slate-900 block">{currentPersona.name}</span>
+                    <span className="text-[10px] text-teal-700 font-bold block">{currentPersona.roleTitle}</span>
+                  </div>
+                </div>
+
+                <div className="text-[10px] uppercase font-extrabold text-teal-800 px-2 tracking-wider pt-2">
+                  Care Journey Modules
+                </div>
+
+                <div className="space-y-1">
+                  {navItems.map((item) => {
+                    const isActive = pathname === item.href;
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                          isActive
+                            ? "bg-teal-50 text-teal-800 border border-teal-200 shadow-2xs"
+                            : "text-slate-700 hover:bg-slate-50"
+                        }`}
+                      >
+                        <div className="flex items-center space-x-3">
+                          <Icon className={`w-4 h-4 ${isActive ? "text-teal-700" : "text-slate-400"}`} />
+                          <span>{item.name}</span>
+                        </div>
+                        {item.badge && (
+                          <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${
+                            isActive ? "bg-teal-100 text-teal-800" : "bg-slate-100 text-slate-500"
+                          }`}>
+                            {item.badge}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Mobile Drawer Footer Logout */}
+              <div className="pt-4 border-t border-slate-100">
+                <button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    handleLogout();
+                  }}
+                  className="w-full py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-xs flex items-center justify-center space-x-2 hover:bg-rose-100 transition-colors"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Main Workspace Area */}
-        <main className="flex-1 lg:ml-64 p-6 bg-slate-50 overflow-x-hidden">
+        <main className="flex-1 lg:ml-64 p-4 sm:p-6 bg-slate-50 overflow-x-hidden">
           {children}
         </main>
       </div>
@@ -423,5 +509,3 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     </div>
   );
 }
-
-
