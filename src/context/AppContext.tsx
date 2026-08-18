@@ -285,10 +285,11 @@ const INITIAL_THERAPISTS: TherapistRecord[] = [
 const INITIAL_PATIENTS: Patient[] = [
   {
     id: "aarav",
+    centreId: "plus-delhi-autism",
     name: "Aarav Sharma",
     age: "4 Years 2 Months",
     gender: "Male",
-    uhid: "PLUS-2026-0841",
+    uhid: "PLUS-DEL-0841",
     abhaId: "91-4820-1940-5821",
     photo: "https://images.unsplash.com/photo-1543332164-6e82f355badc?w=150&auto=format&fit=crop&q=80",
     diagnosis: "Autism Spectrum Disorder (Level 2 - Requires Substantial Support)",
@@ -406,10 +407,11 @@ const INITIAL_PATIENTS: Patient[] = [
   },
   {
     id: "ananya",
+    centreId: "plus-delhi-autism",
     name: "Ananya Verma",
     age: "3 Years 1 Month",
     gender: "Female",
-    uhid: "PLUS-2026-0912",
+    uhid: "PLUS-DEL-0912",
     abhaId: "91-3310-8819-2041",
     photo: "https://images.unsplash.com/photo-1595454038955-425233635c54?w=150&auto=format&fit=crop&q=80",
     diagnosis: "Early Intervention Phase - Social Communication Delay",
@@ -465,19 +467,171 @@ const INITIAL_PATIENTS: Patient[] = [
       { id: "he4", title: "Mirror Sound Copying Routine", videoUrl: "", completed: true },
     ],
   },
+
+  // 🏥 MUMBAI APEX MULTI-DISCIPLINE REHAB PATIENTS
+  {
+    id: "kabir",
+    centreId: "apex-mumbai-rehab",
+    name: "Master Kabir Shah",
+    age: "5 Years 4 Months",
+    gender: "Male",
+    uhid: "APEX-MUM-1102",
+    abhaId: "91-5501-9982-1011",
+    photo: "https://images.unsplash.com/photo-1543332164-6e82f355badc?w=150&auto=format&fit=crop&q=80",
+    diagnosis: "Cerebral Palsy (Spastic Diplegia GMFCS Level II) & ASD",
+    dsm5Code: "299.00 (ASD Level 2)",
+    icd11Code: "8D20 (Cerebral Palsy)",
+    walletBalance: 45000,
+    walletTransactions: [
+      { id: "tx-m1", date: "2026-08-01", description: "Caregiver Wallet Deposit (Apex Mumbai)", amount: 60000, type: "credit" },
+      { id: "tx-m2", date: "2026-08-05", description: "Gait & AFO Fitting Session", amount: 15000, type: "debit" },
+    ],
+    rehabEvaluations: [
+      {
+        id: "eval-m1",
+        date: "2026-08-10",
+        stream: "Cerebral Palsy Physiotherapy",
+        evaluator: "Dr. Ananya Sharma (PT)",
+        findings: "Spasticity in bilateral gastrocnemius muscles. GMFCS Level II rating.",
+        scoreOrLevel: "GMFCS Level II",
+        notes: "Prescribed 4x/week active gait therapy and night splinting.",
+      },
+    ],
+    screening: [],
+    goals: [
+      {
+        id: "gm1",
+        discipline: "Occupational Therapy",
+        title: "Achieve independent 10-meter gait without scissoring",
+        targetDate: "2026-10-30",
+        progress: 70,
+        status: "In Progress",
+      },
+    ],
+    medications: [],
+    abaTrials: [],
+    packageInfo: {
+      packageName: "Apex Multi-Discipline Neuro Rehabilitation Pack (24 Sessions)",
+      totalSessions: 24,
+      usedSessions: 8,
+      expiryDate: "2026-12-31",
+    },
+    schoolFeedback: [],
+    homeExercises: [],
+  },
+  {
+    id: "riya",
+    centreId: "apex-mumbai-rehab",
+    name: "Baby Riya Kulkarni",
+    age: "3 Years 6 Months",
+    gender: "Female",
+    uhid: "APEX-MUM-1103",
+    abhaId: "91-3320-8812-7009",
+    photo: "https://images.unsplash.com/photo-1595454038955-425233635c54?w=150&auto=format&fit=crop&q=80",
+    diagnosis: "ADHD (Hyperactive-Impulsive Type) & Pediatric Speech Delay",
+    dsm5Code: "314.01 (ADHD Combined)",
+    icd11Code: "6A05.0 (ADHD)",
+    walletBalance: 28000,
+    walletTransactions: [
+      { id: "tx-m3", date: "2026-08-02", description: "Caregiver Wallet Deposit", amount: 28000, type: "credit" },
+    ],
+    rehabEvaluations: [
+      {
+        id: "eval-m2",
+        date: "2026-08-02",
+        stream: "ADHD Behavioral Scale",
+        evaluator: "Dr. Priya Nair",
+        findings: "Vanderbilt ADHD Rating Scale score 16/24.",
+        scoreOrLevel: "Vanderbilt 16/24",
+        notes: "Recommended sensory break timers every 15 mins during structured play.",
+      },
+    ],
+    screening: [],
+    goals: [],
+    medications: [],
+    abaTrials: [],
+    packageInfo: {
+      packageName: "ADHD & Behavioral Early Intervention Pack (12 Sessions)",
+      totalSessions: 12,
+      usedSessions: 3,
+      expiryDate: "2026-11-15",
+    },
+    schoolFeedback: [],
+    homeExercises: [],
+  },
+
+  // 🏥 BENGALURU RAINBOW CLINIC PATIENTS
+  {
+    id: "vivaan",
+    centreId: "rainbow-bengaluru-rehab",
+    name: "Master Vivaan Reddy",
+    age: "4 Years 8 Months",
+    gender: "Male",
+    uhid: "RNB-BLR-2201",
+    abhaId: "91-7711-4455-9900",
+    photo: "https://images.unsplash.com/photo-1543332164-6e82f355badc?w=150&auto=format&fit=crop&q=80",
+    diagnosis: "Pediatric Speech & Audiology Impairment (15 dB HL)",
+    dsm5Code: "315.39 (Phonological Disorder)",
+    icd11Code: "6A01.0 (Developmental Speech Sound Disorder)",
+    walletBalance: 32000,
+    walletTransactions: [
+      { id: "tx-b1", date: "2026-08-01", description: "Caregiver Wallet Deposit (Rainbow Bengaluru)", amount: 32000, type: "credit" },
+    ],
+    rehabEvaluations: [
+      {
+        id: "eval-b1",
+        date: "2026-07-20",
+        stream: "Speech & Audiology",
+        evaluator: "Rahul Verma (SLP)",
+        findings: "Pure Tone Audiometry within normal limits (15 dB HL bilaterally). Phonological speech clarity at 65%.",
+        scoreOrLevel: "Audiometry: 15 dB (Normal)",
+        notes: "Targeting bilabial consonant production /p/, /b/, /m/.",
+      },
+    ],
+    screening: [],
+    goals: [],
+    medications: [],
+    abaTrials: [],
+    packageInfo: {
+      packageName: "Speech & Audiology Comprehensive Pack (16 Sessions)",
+      totalSessions: 16,
+      usedSessions: 6,
+      expiryDate: "2026-11-30",
+    },
+    schoolFeedback: [],
+    homeExercises: [],
+  },
+
 ];
 
 export const USER_CREDENTIALS: Record<
   string,
-  { role: RoleType; password: string; redirectUrl: string }
+  { role: RoleType; centreId: string; password: string; redirectUrl: string }
 > = {
-  "doctor@plusplus.com": { role: "doctor", password: "doc123", redirectUrl: "/dashboard" },
-  "therapist@plusplus.com": { role: "therapist", password: "therapist123", redirectUrl: "/dashboard/therapy-planning" },
-  "aba@plusplus.com": { role: "aba", password: "aba123", redirectUrl: "/dashboard/aba-logger" },
-  "parent@plusplus.com": { role: "parent", password: "parent123", redirectUrl: "/dashboard/parent-portal" },
-  "school@plusplus.com": { role: "school", password: "school123", redirectUrl: "/dashboard/school-iep" },
-  "admin@plusplus.com": { role: "admin", password: "admin123", redirectUrl: "/dashboard/billing" },
+  // 🧩 Delhi Dedicated Autism Centre
+  "doctor.delhi@plusplus.com": { role: "doctor", centreId: "plus-delhi-autism", password: "doc123", redirectUrl: "/dashboard" },
+  "parent.delhi@plusplus.com": { role: "parent", centreId: "plus-delhi-autism", password: "parent123", redirectUrl: "/dashboard/parent-portal" },
+  "therapist.delhi@plusplus.com": { role: "therapist", centreId: "plus-delhi-autism", password: "therapist123", redirectUrl: "/dashboard/therapy-planning" },
+
+  // 🏥 Mumbai Apex Multi-Discipline Rehab Hospital
+  "doctor.mumbai@plusplus.com": { role: "doctor", centreId: "apex-mumbai-rehab", password: "doc123", redirectUrl: "/dashboard" },
+  "parent.mumbai@plusplus.com": { role: "parent", centreId: "apex-mumbai-rehab", password: "parent123", redirectUrl: "/dashboard/parent-portal" },
+  "therapist.mumbai@plusplus.com": { role: "therapist", centreId: "apex-mumbai-rehab", password: "therapist123", redirectUrl: "/dashboard/therapy-planning" },
+
+  // 🏥 Bengaluru Rainbow Multi-Discipline Clinic
+  "doctor.bengaluru@plusplus.com": { role: "doctor", centreId: "rainbow-bengaluru-rehab", password: "doc123", redirectUrl: "/dashboard" },
+  "parent.bengaluru@plusplus.com": { role: "parent", centreId: "rainbow-bengaluru-rehab", password: "parent123", redirectUrl: "/dashboard/parent-portal" },
+  "therapist.bengaluru@plusplus.com": { role: "therapist", centreId: "rainbow-bengaluru-rehab", password: "therapist123", redirectUrl: "/dashboard/therapy-planning" },
+
+  // Standard Legacy Credentials (Default to Delhi Autism Centre)
+  "doctor@plusplus.com": { role: "doctor", centreId: "plus-delhi-autism", password: "doc123", redirectUrl: "/dashboard" },
+  "parent@plusplus.com": { role: "parent", centreId: "plus-delhi-autism", password: "parent123", redirectUrl: "/dashboard/parent-portal" },
+  "therapist@plusplus.com": { role: "therapist", centreId: "plus-delhi-autism", password: "therapist123", redirectUrl: "/dashboard/therapy-planning" },
+  "aba@plusplus.com": { role: "aba", centreId: "plus-delhi-autism", password: "aba123", redirectUrl: "/dashboard/aba-logger" },
+  "school@plusplus.com": { role: "school", centreId: "plus-delhi-autism", password: "school123", redirectUrl: "/dashboard/school-iep" },
+  "admin@plusplus.com": { role: "admin", centreId: "plus-delhi-autism", password: "admin123", redirectUrl: "/dashboard/saas-admin" },
 };
+
 
 export interface AppContextType {
   currentPersona: Persona;
@@ -1104,6 +1258,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     if (user && user.password === passwordInput) {
       setRole(user.role);
+      setCurrentCentreId(user.centreId);
       setIsAuthenticated(true);
       return { success: true, role: user.role, redirectUrl: user.redirectUrl };
     }

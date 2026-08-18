@@ -1,6 +1,6 @@
 "use client";
 
-import RootLoginPage from "@/app/page";
+import RootLoginPage from "../page";
 
 export default function LoginPage() {
   return <RootLoginPage />;

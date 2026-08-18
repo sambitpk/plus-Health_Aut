@@ -254,25 +254,29 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
             {showPatientMenu && (
               <div className="absolute top-full left-0 mt-2 w-64 bg-white border border-slate-200 rounded-xl shadow-xl z-50 p-2 glass-card">
-                <div className="text-[10px] uppercase font-bold text-slate-400 px-3 py-1.5 tracking-wider">Select Patient EMR</div>
-                {patients.map((pt) => (
-                  <button
-                    key={pt.id}
-                    onClick={() => {
-                      selectPatient(pt.id);
-                      setShowPatientMenu(false);
-                    }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between hover:bg-slate-50 transition-colors ${
-                      pt.id === selectedPatientId ? "bg-teal-50/80 text-teal-800 font-semibold border border-teal-200" : "text-slate-700"
-                    }`}
-                  >
-                    <div>
-                      <div className="font-bold text-slate-900">{pt.name}</div>
-                      <div className="text-[10px] text-slate-500">{pt.uhid} • {pt.age}</div>
-                    </div>
-                    {pt.id === selectedPatientId && <CheckCircle2 className="w-4 h-4 text-teal-600" />}
-                  </button>
-                ))}
+                <div className="text-[10px] uppercase font-bold text-slate-400 px-3 py-1.5 tracking-wider font-mono">
+                  {currentCentre.city} Patient EMRs ({patients.filter((p) => !p.centreId || p.centreId === currentCentre.id).length})
+                </div>
+                {patients
+                  .filter((pt) => !pt.centreId || pt.centreId === currentCentre.id)
+                  .map((pt) => (
+                    <button
+                      key={pt.id}
+                      onClick={() => {
+                        selectPatient(pt.id);
+                        setShowPatientMenu(false);
+                      }}
+                      className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between hover:bg-slate-50 transition-colors ${
+                        pt.id === selectedPatientId ? "bg-teal-50/80 text-teal-800 font-semibold border border-teal-200" : "text-slate-700"
+                      }`}
+                    >
+                      <div>
+                        <div className="font-bold text-slate-900">{pt.name}</div>
+                        <div className="text-[10px] text-slate-500">{pt.uhid} • {pt.age}</div>
+                      </div>
+                      {pt.id === selectedPatientId && <CheckCircle2 className="w-4 h-4 text-teal-600" />}
+                    </button>
+                  ))}
               </div>
             )}
           </div>
