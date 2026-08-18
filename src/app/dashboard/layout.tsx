@@ -149,7 +149,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           { name: "Therapist Onboarding", href: "/dashboard/therapist-onboarding", icon: UserPlus },
           { name: "Package & Wallet", href: "/dashboard/billing", icon: CreditCard, badge: "Wallet" },
           { name: "Autism Registry", href: "/dashboard/registry", icon: Building2 },
-          { name: "SaaS Admin & Tenants", href: "/dashboard/saas-admin", icon: Building2, badge: "SaaS" },
         ];
         break;
     }
@@ -191,49 +190,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
           </Link>
 
-          {/* Rehab Centre Tenant Switcher Pill */}
-          <div className="relative hidden md:block">
-            <button
-              onClick={() => setShowCentreMenu(!showCentreMenu)}
-              className="flex items-center space-x-2 bg-teal-50/80 border border-teal-200 hover:border-teal-400 px-3 py-1.5 rounded-lg text-xs transition-colors shadow-2xs"
-            >
-              <Building2 className="w-3.5 h-3.5 text-teal-700 shrink-0" />
-              <span className="font-bold text-teal-900 truncate max-w-[150px]">{currentCentre.name}</span>
-              <span className={`text-[9px] px-1.5 py-0.5 rounded font-bold border ${
-                currentCentre.type === "dedicated_autism"
-                  ? "bg-purple-100 text-purple-800 border-purple-200"
-                  : "bg-amber-100 text-amber-900 border-amber-200"
-              }`}>
-                {currentCentre.typeLabel}
-              </span>
-              <ChevronDown className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-            </button>
-
-            {showCentreMenu && (
-              <div className="absolute top-full left-0 mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 p-2 glass-card divide-y divide-slate-100">
-                <div className="py-1">
-                  <div className="text-[10px] uppercase font-bold text-slate-400 px-3 py-1.5 tracking-wider">Switch Rehab Centre Tenant</div>
-                  {centres.map((c) => (
-                    <button
-                      key={c.id}
-                      onClick={() => {
-                        switchCentre(c.id);
-                        setShowCentreMenu(false);
-                      }}
-                      className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between hover:bg-slate-50 transition-colors ${
-                        c.id === currentCentre.id ? "bg-teal-50 text-teal-800 font-bold border border-teal-200" : "text-slate-700"
-                      }`}
-                    >
-                      <div>
-                        <div className="font-bold text-slate-900">{c.name}</div>
-                        <div className="text-[10px] text-slate-500">{c.city} • {c.typeLabel}</div>
-                      </div>
-                      {c.id === currentCentre.id && <CheckCircle2 className="w-4 h-4 text-teal-600" />}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+          {/* Static Rehab Centre Badge (No Dropdown) */}
+          <div className="hidden md:flex items-center space-x-2 bg-teal-50/80 border border-teal-200/90 px-3 py-1.5 rounded-lg text-xs shadow-2xs">
+            <Building2 className="w-3.5 h-3.5 text-teal-700 shrink-0" />
+            <span className="font-bold text-teal-950 truncate max-w-[180px]">{currentCentre.name}</span>
+            <span className={`text-[9px] px-1.5 py-0.5 rounded font-extrabold border ${
+              currentCentre.type === "dedicated_autism"
+                ? "bg-purple-100 text-purple-900 border-purple-200"
+                : "bg-amber-100 text-amber-900 border-amber-200"
+            }`}>
+              {currentCentre.typeLabel}
+            </span>
           </div>
 
           {/* Patient Selector Pill */}

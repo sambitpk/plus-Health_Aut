@@ -604,33 +604,192 @@ const INITIAL_PATIENTS: Patient[] = [
 
 ];
 
-export const USER_CREDENTIALS: Record<
-  string,
-  { role: RoleType; centreId: string; password: string; redirectUrl: string }
-> = {
+export interface UserCredentialRecord {
+  role: RoleType;
+  centreId: string;
+  password: string;
+  redirectUrl: string;
+  persona: Persona;
+}
+
+export const USER_CREDENTIALS: Record<string, UserCredentialRecord> = {
   // 🧩 Delhi Dedicated Autism Centre
-  "doctor.delhi@plusplus.com": { role: "doctor", centreId: "plus-delhi-autism", password: "doc123", redirectUrl: "/dashboard" },
-  "parent.delhi@plusplus.com": { role: "parent", centreId: "plus-delhi-autism", password: "parent123", redirectUrl: "/dashboard/parent-portal" },
-  "therapist.delhi@plusplus.com": { role: "therapist", centreId: "plus-delhi-autism", password: "therapist123", redirectUrl: "/dashboard/therapy-planning" },
+  "doctor.delhi@plusplus.com": {
+    role: "doctor",
+    centreId: "plus-delhi-autism",
+    password: "doc123",
+    redirectUrl: "/dashboard",
+    persona: {
+      id: "doctor",
+      name: "Dr. Priya Nair",
+      roleTitle: "Pediatric Neurologist & Lead Autism Clinician (Delhi)",
+      avatar: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&auto=format&fit=crop&q=80",
+      badgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/40",
+      description: "Full clinical access for Delhi Autism Centre: EMR, DSM-5 / ICD-11, neuro evaluations & prescriptions.",
+    },
+  },
+  "parent.delhi@plusplus.com": {
+    role: "parent",
+    centreId: "plus-delhi-autism",
+    password: "parent123",
+    redirectUrl: "/dashboard/parent-portal",
+    persona: {
+      id: "parent",
+      name: "Meera Sharma",
+      roleTitle: "Caregiver (Mother of Aarav Sharma, Delhi)",
+      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+      badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+      description: "Parent portal access for Aarav Sharma at Delhi Autism Centre.",
+    },
+  },
+  "therapist.delhi@plusplus.com": {
+    role: "therapist",
+    centreId: "plus-delhi-autism",
+    password: "therapist123",
+    redirectUrl: "/dashboard/therapy-planning",
+    persona: {
+      id: "therapist",
+      name: "Ankit Mehta",
+      roleTitle: "Senior BCBA / Lead ABA Specialist (Delhi)",
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      badgeColor: "bg-indigo-500/20 text-indigo-300 border-indigo-500/40",
+      description: "Digital ABA & Therapy management at Delhi Autism Centre.",
+    },
+  },
 
   // 🏥 Mumbai Apex Multi-Discipline Rehab Hospital
-  "doctor.mumbai@plusplus.com": { role: "doctor", centreId: "apex-mumbai-rehab", password: "doc123", redirectUrl: "/dashboard" },
-  "parent.mumbai@plusplus.com": { role: "parent", centreId: "apex-mumbai-rehab", password: "parent123", redirectUrl: "/dashboard/parent-portal" },
-  "therapist.mumbai@plusplus.com": { role: "therapist", centreId: "apex-mumbai-rehab", password: "therapist123", redirectUrl: "/dashboard/therapy-planning" },
+  "doctor.mumbai@plusplus.com": {
+    role: "doctor",
+    centreId: "apex-mumbai-rehab",
+    password: "doc123",
+    redirectUrl: "/dashboard",
+    persona: {
+      id: "doctor",
+      name: "Dr. Rajesh Kulkarni",
+      roleTitle: "Chief Pediatric Physiatrist & Neuro-Rehab Director (Mumbai)",
+      avatar: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=150&auto=format&fit=crop&q=80",
+      badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+      description: "Full clinical access for Apex Mumbai: Cerebral palsy GMFCS, ADHD Vanderbilt scale, and Physio EMR.",
+    },
+  },
+  "parent.mumbai@plusplus.com": {
+    role: "parent",
+    centreId: "apex-mumbai-rehab",
+    password: "parent123",
+    redirectUrl: "/dashboard/parent-portal",
+    persona: {
+      id: "parent",
+      name: "Vikram Shah",
+      roleTitle: "Caregiver (Father of Master Kabir Shah, Mumbai)",
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+      badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+      description: "Parent portal access for Master Kabir Shah at Apex Mumbai Rehab Hospital.",
+    },
+  },
+  "therapist.mumbai@plusplus.com": {
+    role: "therapist",
+    centreId: "apex-mumbai-rehab",
+    password: "therapist123",
+    redirectUrl: "/dashboard/therapy-planning",
+    persona: {
+      id: "therapist",
+      name: "Dr. Ananya Sharma (PT)",
+      roleTitle: "Lead Cerebral Palsy & Gait Physiotherapist (Mumbai)",
+      avatar: "https://images.unsplash.com/photo-1594824813566-88855ce78947?w=150&auto=format&fit=crop&q=80",
+      badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+      description: "Physiotherapy & Gait analysis logger at Apex Mumbai Rehab Hospital.",
+    },
+  },
 
   // 🏥 Bengaluru Rainbow Multi-Discipline Clinic
-  "doctor.bengaluru@plusplus.com": { role: "doctor", centreId: "rainbow-bengaluru-rehab", password: "doc123", redirectUrl: "/dashboard" },
-  "parent.bengaluru@plusplus.com": { role: "parent", centreId: "rainbow-bengaluru-rehab", password: "parent123", redirectUrl: "/dashboard/parent-portal" },
-  "therapist.bengaluru@plusplus.com": { role: "therapist", centreId: "rainbow-bengaluru-rehab", password: "therapist123", redirectUrl: "/dashboard/therapy-planning" },
+  "doctor.bengaluru@plusplus.com": {
+    role: "doctor",
+    centreId: "rainbow-bengaluru-rehab",
+    password: "doc123",
+    redirectUrl: "/dashboard",
+    persona: {
+      id: "doctor",
+      name: "Dr. Srinivas Rao",
+      roleTitle: "Director of Audiology & Developmental Pediatrics (Bengaluru)",
+      avatar: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&auto=format&fit=crop&q=80",
+      badgeColor: "bg-sky-500/20 text-sky-300 border-sky-500/40",
+      description: "Full clinical access for Rainbow Bengaluru: Speech & Audiology pure-tone tests and developmental EMR.",
+    },
+  },
+  "parent.bengaluru@plusplus.com": {
+    role: "parent",
+    centreId: "rainbow-bengaluru-rehab",
+    password: "parent123",
+    redirectUrl: "/dashboard/parent-portal",
+    persona: {
+      id: "parent",
+      name: "Kavita Reddy",
+      roleTitle: "Caregiver (Mother of Master Vivaan Reddy, Bengaluru)",
+      avatar: "https://images.unsplash.com/photo-1580894732468-058401433556?w=150&auto=format&fit=crop&q=80",
+      badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+      description: "Parent portal access for Master Vivaan Reddy at Rainbow Bengaluru Clinic.",
+    },
+  },
+  "therapist.bengaluru@plusplus.com": {
+    role: "therapist",
+    centreId: "rainbow-bengaluru-rehab",
+    password: "therapist123",
+    redirectUrl: "/dashboard/therapy-planning",
+    persona: {
+      id: "therapist",
+      name: "Rahul Verma (SLP)",
+      roleTitle: "Chief Speech Language Pathologist & Audiologist (Bengaluru)",
+      avatar: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=150&auto=format&fit=crop&q=80",
+      badgeColor: "bg-sky-500/20 text-sky-300 border-sky-500/40",
+      description: "Speech & Audiology session logger at Rainbow Bengaluru Clinic.",
+    },
+  },
 
-  // Standard Legacy Credentials (Default to Delhi Autism Centre)
-  "doctor@plusplus.com": { role: "doctor", centreId: "plus-delhi-autism", password: "doc123", redirectUrl: "/dashboard" },
-  "parent@plusplus.com": { role: "parent", centreId: "plus-delhi-autism", password: "parent123", redirectUrl: "/dashboard/parent-portal" },
-  "therapist@plusplus.com": { role: "therapist", centreId: "plus-delhi-autism", password: "therapist123", redirectUrl: "/dashboard/therapy-planning" },
-  "aba@plusplus.com": { role: "aba", centreId: "plus-delhi-autism", password: "aba123", redirectUrl: "/dashboard/aba-logger" },
-  "school@plusplus.com": { role: "school", centreId: "plus-delhi-autism", password: "school123", redirectUrl: "/dashboard/school-iep" },
-  "admin@plusplus.com": { role: "admin", centreId: "plus-delhi-autism", password: "admin123", redirectUrl: "/dashboard/saas-admin" },
+  // Default Legacy Fallbacks
+  "doctor@plusplus.com": {
+    role: "doctor",
+    centreId: "plus-delhi-autism",
+    password: "doc123",
+    redirectUrl: "/dashboard",
+    persona: PERSONAS.doctor,
+  },
+  "parent@plusplus.com": {
+    role: "parent",
+    centreId: "plus-delhi-autism",
+    password: "parent123",
+    redirectUrl: "/dashboard/parent-portal",
+    persona: PERSONAS.parent,
+  },
+  "therapist@plusplus.com": {
+    role: "therapist",
+    centreId: "plus-delhi-autism",
+    password: "therapist123",
+    redirectUrl: "/dashboard/therapy-planning",
+    persona: PERSONAS.therapist,
+  },
+  "aba@plusplus.com": {
+    role: "aba",
+    centreId: "plus-delhi-autism",
+    password: "aba123",
+    redirectUrl: "/dashboard/aba-logger",
+    persona: PERSONAS.aba,
+  },
+  "school@plusplus.com": {
+    role: "school",
+    centreId: "plus-delhi-autism",
+    password: "school123",
+    redirectUrl: "/dashboard/school-iep",
+    persona: PERSONAS.school,
+  },
+  "admin@plusplus.com": {
+    role: "admin",
+    centreId: "plus-delhi-autism",
+    password: "admin123",
+    redirectUrl: "/dashboard/saas-admin",
+    persona: PERSONAS.admin,
+  },
 };
+
 
 
 export interface AppContextType {
@@ -736,22 +895,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [selectedPatientId, setSelectedPatientId] = useState<string>("aarav");
   const [pharmacyInventory, setPharmacyInventory] = useState<PharmacyInventoryItem[]>(INITIAL_PHARMACY_INVENTORY);
   const [pharmacyInvoices, setPharmacyInvoices] = useState<PharmacyInvoice[]>([]);
+  const [customPersona, setCustomPersona] = useState<Persona | null>(null);
 
-  const currentPersona = PERSONAS[role];
+  const currentPersona = customPersona || PERSONAS[role];
   const currentCentre = centres.find((c) => c.id === currentCentreId) || centres[0];
   const selectedPatient = patients.find((p) => p.id === selectedPatientId) || patients[0];
 
   const switchPersona = (newRole: RoleType) => {
     setRole(newRole);
+    setCustomPersona(null);
   };
 
   const switchCentre = (centreId: string) => {
     setCurrentCentreId(centreId);
+    const firstPt = patients.find((p) => p.centreId === centreId);
+    if (firstPt) {
+      setSelectedPatientId(firstPt.id);
+    }
   };
 
   const selectPatient = (id: string) => {
     setSelectedPatientId(id);
   };
+
 
 
   const logABATrial = (patientId: string, skill: string, isSuccess: boolean) => {
@@ -1259,6 +1425,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (user && user.password === passwordInput) {
       setRole(user.role);
       setCurrentCentreId(user.centreId);
+      if (user.persona) {
+        setCustomPersona(user.persona);
+      }
+      const firstPt = patients.find((p) => p.centreId === user.centreId);
+      if (firstPt) {
+        setSelectedPatientId(firstPt.id);
+      }
       setIsAuthenticated(true);
       return { success: true, role: user.role, redirectUrl: user.redirectUrl };
     }

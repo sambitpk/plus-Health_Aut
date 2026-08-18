@@ -23,8 +23,11 @@ import {
 export default function MultidisciplinaryEMRPage() {
   const { selectedPatient, addClinicalNote, currentPersona, recommendPackageAdvice } = useApp();
   const [activeTab, setActiveTab] = useState<
-    "summary" | "notes" | "speech" | "ot" | "neuropsych" | "neurology" | "icd11"
+    "summary" | "notes" | "rehab" | "speech" | "ot" | "neuropsych" | "neurology" | "icd11"
   >("summary");
+
+  const rehabEvals = selectedPatient.rehabEvaluations || [];
+
 
   // Modal State for New Consultation Note Entry
   const [showNoteModal, setShowNoteModal] = useState(false);
@@ -147,6 +150,7 @@ export default function MultidisciplinaryEMRPage() {
         {[
           { id: "summary", label: "Pediatric Baseline & History", icon: Baby },
           { id: "notes", label: `Doctor Consultation Notes (${notesList.length})`, icon: FileText },
+          { id: "rehab", label: `Multi-Discipline Rehab (${rehabEvals.length})`, icon: Activity },
           { id: "speech", label: "Speech & Language", icon: HeartPulse },
           { id: "ot", label: "Occupational & Sensory", icon: Activity },
           { id: "neuropsych", label: "Neuropsychological", icon: Brain },
@@ -228,6 +232,61 @@ export default function MultidisciplinaryEMRPage() {
                 <span className="text-[10px] px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">Delayed</span>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 3: Multi-Discipline Rehab Evaluations */}
+      {activeTab === "rehab" && (
+        <div className="glass-card rounded-2xl p-6 border border-slate-200/90 bg-white space-y-6">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <h2 className="text-base font-bold text-slate-900 flex items-center space-x-2">
+                <Activity className="w-5 h-5 text-amber-600" />
+                <span>Multi-Discipline Rehab Evaluation Records ({rehabEvals.length})</span>
+              </h2>
+              <p className="text-xs text-slate-500">
+                Specialized Cerebral Palsy GMFCS scales, ADHD Vanderbilt scores, and Audiology tests
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {rehabEvals.length === 0 ? (
+              <div className="p-8 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 space-y-2">
+                <Activity className="w-8 h-8 text-slate-400 mx-auto" />
+                <p className="text-xs font-bold text-slate-600">No multi-discipline evaluations logged for this child yet.</p>
+                <p className="text-[11px] text-slate-400">Log new CP Physio, Speech Audiology, or ADHD scale entries from the Rehab Workstation.</p>
+              </div>
+            ) : (
+              rehabEvals.map((ev) => (
+                <div key={ev.id} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                    <div className="flex items-center space-x-2">
+                      <span className="font-extrabold text-slate-900 text-sm">{ev.stream}</span>
+                      <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px] border border-amber-200">
+                        {ev.scoreOrLevel}
+                      </span>
+                    </div>
+                    <div className="text-slate-500 font-mono text-[11px]">
+                      Evaluator: <strong className="text-slate-800 font-bold">{ev.evaluator}</strong> • Date: {ev.date}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="font-bold text-slate-700 block mb-0.5">Clinical Findings & Assessment:</span>
+                    <p className="text-slate-800 font-medium leading-relaxed bg-white p-3 rounded-xl border border-slate-200/80">
+                      {ev.findings}
+                    </p>
+                  </div>
+
+                  <div>
+                    <span className="font-bold text-teal-800 block mb-0.5">Rehabilitation Plan & Recommendations:</span>
+                    <p className="text-slate-600 font-medium">{ev.notes}</p>
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
       )}
