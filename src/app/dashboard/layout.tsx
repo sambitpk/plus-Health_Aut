@@ -32,9 +32,22 @@ import {
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { currentPersona, switchPersona, patients, selectedPatientId, selectPatient, selectedPatient, addNewPatient, logout } = useApp();
+  const {
+    currentPersona,
+    switchPersona,
+    patients,
+    selectedPatientId,
+    selectPatient,
+    selectedPatient,
+    addNewPatient,
+    logout,
+    centres,
+    currentCentre,
+    switchCentre,
+  } = useApp();
 
   const [showPatientMenu, setShowPatientMenu] = useState(false);
+  const [showCentreMenu, setShowCentreMenu] = useState(false);
   const [showNewPatientModal, setShowNewPatientModal] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -75,46 +88,56 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   };
 
   const getNavItemsForPersona = (roleId: RoleType) => {
+    const isMultiDiscipline = currentCentre.type === "multi_discipline_rehab";
+
+    let items: Array<{ name: string; href: string; icon: any; badge?: string }> = [];
+
     switch (roleId) {
       case "parent":
-        return [
+        items = [
           { name: "Parent Engagement Hub", href: "/dashboard/parent-portal", icon: Home },
           { name: "Child SMART Goals", href: "/dashboard/therapy-planning", icon: Target },
           { name: "School IEP Progress", href: "/dashboard/school-iep", icon: GraduationCap },
           { name: "Care Wallet & Packages", href: "/dashboard/billing", icon: CreditCard, badge: "Wallet" },
         ];
+        break;
       case "therapist":
-        return [
+        items = [
           { name: "Therapy & SMART Goals", href: "/dashboard/therapy-planning", icon: Target },
           { name: "Multidisciplinary EMR", href: "/dashboard/emr", icon: FileSpreadsheet, badge: "ICD-11" },
           { name: "Digital ABA Platform", href: "/dashboard/aba-logger", icon: LineChart, badge: "Live" },
           { name: "Parent Engagement", href: "/dashboard/parent-portal", icon: Home },
           { name: "School IEP Hub", href: "/dashboard/school-iep", icon: GraduationCap },
         ];
+        break;
       case "aba":
-        return [
+        items = [
           { name: "Digital ABA Platform", href: "/dashboard/aba-logger", icon: LineChart, badge: "Live" },
           { name: "Therapy & SMART Goals", href: "/dashboard/therapy-planning", icon: Target },
           { name: "Multidisciplinary EMR", href: "/dashboard/emr", icon: FileSpreadsheet, badge: "ICD-11" },
           { name: "School IEP Hub", href: "/dashboard/school-iep", icon: GraduationCap },
         ];
+        break;
       case "school":
-        return [
+        items = [
           { name: "School IEP Hub", href: "/dashboard/school-iep", icon: GraduationCap },
           { name: "Therapy & SMART Goals", href: "/dashboard/therapy-planning", icon: Target },
           { name: "Parent Engagement", href: "/dashboard/parent-portal", icon: Home },
         ];
+        break;
       case "admin":
-        return [
+        items = [
+          { name: "SaaS Admin & Tenants", href: "/dashboard/saas-admin", icon: Building2, badge: "SaaS" },
           { name: "Package & Wallet", href: "/dashboard/billing", icon: CreditCard, badge: "Wallet" },
           { name: "Pharmacy Dispensary", href: "/dashboard/pharmacy", icon: Pill, badge: "Rx" },
           { name: "Therapist Onboarding", href: "/dashboard/therapist-onboarding", icon: UserPlus },
           { name: "Autism Registry", href: "/dashboard/registry", icon: Building2 },
           { name: "Doctor Overview", href: "/dashboard", icon: LayoutDashboard },
         ];
+        break;
       case "doctor":
       default:
-        return [
+        items = [
           { name: "Doctor Consultation Queue", href: "/dashboard", icon: LayoutDashboard },
           { name: "Early Screening", href: "/dashboard/screening", icon: SearchCheck, badge: "M-CHAT" },
           { name: "Multidisciplinary EMR", href: "/dashboard/emr", icon: FileSpreadsheet, badge: "ICD-11" },
@@ -126,11 +149,25 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           { name: "Therapist Onboarding", href: "/dashboard/therapist-onboarding", icon: UserPlus },
           { name: "Package & Wallet", href: "/dashboard/billing", icon: CreditCard, badge: "Wallet" },
           { name: "Autism Registry", href: "/dashboard/registry", icon: Building2 },
+          { name: "SaaS Admin & Tenants", href: "/dashboard/saas-admin", icon: Building2, badge: "SaaS" },
         ];
+        break;
     }
+
+    if (isMultiDiscipline && roleId !== "parent") {
+      items.splice(3, 0, {
+        name: "Multi-Discipline Rehab",
+        href: "/dashboard/rehab-streams",
+        icon: Activity,
+        badge: "CP & ADHD",
+      });
+    }
+
+    return items;
   };
 
   const navItems = getNavItemsForPersona(currentPersona.id);
+
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col font-sans">
@@ -154,6 +191,51 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
           </Link>
 
+          {/* Rehab Centre Tenant Switcher Pill */}
+          <div className="relative hidden md:block">
+            <button
+              onClick={() => setShowCentreMenu(!showCentreMenu)}
+              className="flex items-center space-x-2 bg-teal-50/80 border border-teal-200 hover:border-teal-400 px-3 py-1.5 rounded-lg text-xs transition-colors shadow-2xs"
+            >
+              <Building2 className="w-3.5 h-3.5 text-teal-700 shrink-0" />
+              <span className="font-bold text-teal-900 truncate max-w-[150px]">{currentCentre.name}</span>
+              <span className={`text-[9px] px-1.5 py-0.5 rounded font-bold border ${
+                currentCentre.type === "dedicated_autism"
+                  ? "bg-purple-100 text-purple-800 border-purple-200"
+                  : "bg-amber-100 text-amber-900 border-amber-200"
+              }`}>
+                {currentCentre.typeLabel}
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+            </button>
+
+            {showCentreMenu && (
+              <div className="absolute top-full left-0 mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-xl z-50 p-2 glass-card divide-y divide-slate-100">
+                <div className="py-1">
+                  <div className="text-[10px] uppercase font-bold text-slate-400 px-3 py-1.5 tracking-wider">Switch Rehab Centre Tenant</div>
+                  {centres.map((c) => (
+                    <button
+                      key={c.id}
+                      onClick={() => {
+                        switchCentre(c.id);
+                        setShowCentreMenu(false);
+                      }}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between hover:bg-slate-50 transition-colors ${
+                        c.id === currentCentre.id ? "bg-teal-50 text-teal-800 font-bold border border-teal-200" : "text-slate-700"
+                      }`}
+                    >
+                      <div>
+                        <div className="font-bold text-slate-900">{c.name}</div>
+                        <div className="text-[10px] text-slate-500">{c.city} • {c.typeLabel}</div>
+                      </div>
+                      {c.id === currentCentre.id && <CheckCircle2 className="w-4 h-4 text-teal-600" />}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Patient Selector Pill */}
           <div className="relative">
             <button
@@ -168,6 +250,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </span>
               <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             </button>
+
 
             {showPatientMenu && (
               <div className="absolute top-full left-0 mt-2 w-64 bg-white border border-slate-200 rounded-xl shadow-xl z-50 p-2 glass-card">

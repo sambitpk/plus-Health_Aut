@@ -183,8 +183,33 @@ export interface PharmacyInvoice {
 }
 
 
+export interface RehabCentreTenant {
+  id: string;
+  name: string;
+  logo?: string;
+  type: "dedicated_autism" | "multi_discipline_rehab";
+  typeLabel: string;
+  subscriptionTier: "Growth SaaS" | "Enterprise Hospital";
+  city: string;
+  mrr: number; // Monthly Recurring Revenue in ₹
+  patientCount: number;
+  therapistCount: number;
+  enabledModules: string[];
+}
+
+export interface RehabEvaluationRecord {
+  id: string;
+  date: string;
+  stream: "Cerebral Palsy Physiotherapy" | "ADHD Behavioral Scale" | "Speech & Audiology" | "Sensory OT";
+  evaluator: string;
+  findings: string;
+  scoreOrLevel: string;
+  notes: string;
+}
+
 export interface Patient {
   id: string;
+  centreId?: string;
   name: string;
   age: string;
   gender: string;
@@ -202,6 +227,7 @@ export interface Patient {
   walletTransactions: WalletTransaction[];
   consultationRequest?: ConsultationRequest;
   clinicalNotes?: ClinicalNote[];
+  rehabEvaluations?: RehabEvaluationRecord[];
   recommendedPackage?: {
     packageName: string;
     breakdown: DisciplineVisitBreakdown[];
@@ -481,6 +507,12 @@ export interface AppContextType {
   addClinicalNote: (patientId: string, note: Omit<ClinicalNote, "id" | "date" | "doctorName">) => void;
   requestConsultation: (patientId: string, reason: string, paymentMethod: "wallet" | "online", fee?: number) => void;
   recommendPackageAdvice: (patientId: string, packageName: string, breakdown: DisciplineVisitBreakdown[], totalPrice: number, notes: string) => void;
+  centres: RehabCentreTenant[];
+  currentCentreId: string;
+  currentCentre: RehabCentreTenant;
+  switchCentre: (centreId: string) => void;
+  onboardNewCentre: (data: Omit<RehabCentreTenant, "id" | "mrr" | "patientCount" | "therapistCount">) => RehabCentreTenant;
+  addRehabEvaluation: (patientId: string, evalData: Omit<RehabEvaluationRecord, "id" | "date">) => void;
   pharmacyInventory: PharmacyInventoryItem[];
   pharmacyInvoices: PharmacyInvoice[];
   createPharmacyInvoice: (
@@ -492,11 +524,44 @@ export interface AppContextType {
   addNewPharmacyItem: (item: Omit<PharmacyInventoryItem, "id">) => void;
 }
 
-
-
-
-
-
+export const INITIAL_CENTRES: RehabCentreTenant[] = [
+  {
+    id: "plus-delhi-autism",
+    name: "PLUS+ Autism Centre of Excellence",
+    type: "dedicated_autism",
+    typeLabel: "Dedicated Autism Centre",
+    subscriptionTier: "Enterprise Hospital",
+    city: "New Delhi",
+    mrr: 45000,
+    patientCount: 142,
+    therapistCount: 18,
+    enabledModules: ["autism_emr", "aba_logger", "mchat_screening", "school_iep", "pharmacy"],
+  },
+  {
+    id: "apex-mumbai-rehab",
+    name: "Apex Integrated Neuro & Child Rehab Hospital",
+    type: "multi_discipline_rehab",
+    typeLabel: "Multi-Discipline Rehab",
+    subscriptionTier: "Enterprise Hospital",
+    city: "Mumbai",
+    mrr: 85000,
+    patientCount: 310,
+    therapistCount: 34,
+    enabledModules: ["autism_emr", "aba_logger", "physiotherapy_cp", "adhd_tracker", "speech_audiology", "pharmacy"],
+  },
+  {
+    id: "rainbow-bengaluru-rehab",
+    name: "Rainbow Developmental & Adult Rehab Clinic",
+    type: "multi_discipline_rehab",
+    typeLabel: "Multi-Discipline Rehab",
+    subscriptionTier: "Growth SaaS",
+    city: "Bengaluru",
+    mrr: 65000,
+    patientCount: 195,
+    therapistCount: 22,
+    enabledModules: ["autism_emr", "physiotherapy_cp", "speech_audiology", "sensory_ot", "pharmacy"],
+  },
+];
 
 const INITIAL_PHARMACY_INVENTORY: PharmacyInventoryItem[] = [
   { id: "inv-1", name: "Melatonin Oral Drops (1.5mg/ml)", category: "Neuro-Medication", batchNo: "MLT-2026-081", unitPrice: 450, stockQty: 140, hsnCode: "3004" },
@@ -512,21 +577,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [role, setRole] = useState<RoleType>("doctor");
   const [patients, setPatients] = useState<Patient[]>(INITIAL_PATIENTS);
   const [therapists, setTherapists] = useState<TherapistRecord[]>(INITIAL_THERAPISTS);
+  const [centres, setCentres] = useState<RehabCentreTenant[]>(INITIAL_CENTRES);
+  const [currentCentreId, setCurrentCentreId] = useState<string>("plus-delhi-autism");
   const [selectedPatientId, setSelectedPatientId] = useState<string>("aarav");
   const [pharmacyInventory, setPharmacyInventory] = useState<PharmacyInventoryItem[]>(INITIAL_PHARMACY_INVENTORY);
   const [pharmacyInvoices, setPharmacyInvoices] = useState<PharmacyInvoice[]>([]);
 
-
   const currentPersona = PERSONAS[role];
+  const currentCentre = centres.find((c) => c.id === currentCentreId) || centres[0];
   const selectedPatient = patients.find((p) => p.id === selectedPatientId) || patients[0];
 
   const switchPersona = (newRole: RoleType) => {
     setRole(newRole);
   };
 
+  const switchCentre = (centreId: string) => {
+    setCurrentCentreId(centreId);
+  };
+
   const selectPatient = (id: string) => {
     setSelectedPatientId(id);
   };
+
 
   const logABATrial = (patientId: string, skill: string, isSuccess: boolean) => {
     setPatients((prev) =>
@@ -1128,6 +1200,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
+  const onboardNewCentre = (
+    data: Omit<RehabCentreTenant, "id" | "mrr" | "patientCount" | "therapistCount">
+  ): RehabCentreTenant => {
+    const slug = data.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const newCentre: RehabCentreTenant = {
+      id: slug + "-" + Date.now(),
+      ...data,
+      mrr: data.subscriptionTier === "Enterprise Hospital" ? 85000 : 45000,
+      patientCount: 0,
+      therapistCount: 0,
+    };
+    setCentres((prev) => [...prev, newCentre]);
+    setCurrentCentreId(newCentre.id);
+    return newCentre;
+  };
+
+  const addRehabEvaluation = (
+    patientId: string,
+    evalData: Omit<RehabEvaluationRecord, "id" | "date">
+  ) => {
+    const today = new Date().toISOString().split("T")[0];
+    const newRecord: RehabEvaluationRecord = {
+      id: "eval-" + Date.now(),
+      date: today,
+      ...evalData,
+    };
+
+    setPatients((prev) =>
+      prev.map((pt) => {
+        if (pt.id !== patientId) return pt;
+        const existing = pt.rehabEvaluations || [];
+        return {
+          ...pt,
+          rehabEvaluations: [newRecord, ...existing],
+        };
+      })
+    );
+  };
+
   const addNewPharmacyItem = (item: Omit<PharmacyInventoryItem, "id">) => {
     const newItem: PharmacyInventoryItem = {
       id: "inv-" + Date.now(),
@@ -1166,6 +1277,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addClinicalNote,
         requestConsultation,
         recommendPackageAdvice,
+        centres,
+        currentCentreId,
+        currentCentre,
+        switchCentre,
+        onboardNewCentre,
+        addRehabEvaluation,
         pharmacyInventory,
         pharmacyInvoices,
         createPharmacyInvoice,
@@ -1177,6 +1294,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     </AppContext.Provider>
   );
 };
+
 
 
 
