@@ -28,6 +28,9 @@ import {
   Activity,
   Eye,
   EyeOff,
+  Sun,
+  Cross,
+  Plus,
 } from "lucide-react";
 
 export interface ExtendedFacility {
@@ -61,9 +64,9 @@ export default function SelectCentrePage() {
       city: "New Delhi",
       patientCount: 142,
       iconType: "puzzle",
-      iconBg: "bg-purple-100",
+      iconBg: "bg-[#F3E8FF]",
       iconColor: "text-purple-600",
-      badgeBg: "bg-purple-100",
+      badgeBg: "bg-[#F3E8FF]",
       badgeColor: "text-purple-700 border-purple-200",
       enabledModules: ["autism_emr", "aba_logger", "bchat_screening", "school_iep"],
       moreModulesCount: 2,
@@ -77,9 +80,9 @@ export default function SelectCentrePage() {
       city: "Mumbai",
       patientCount: 310,
       iconType: "brain",
-      iconBg: "bg-teal-100",
+      iconBg: "bg-teal-50",
       iconColor: "text-teal-600",
-      badgeBg: "bg-amber-100",
+      badgeBg: "bg-amber-100/80",
       badgeColor: "text-amber-800 border-amber-200",
       enabledModules: ["autism_emr", "aba_logger", "physiotherapy_cp", "adhd_tracker"],
       moreModulesCount: 1,
@@ -93,9 +96,9 @@ export default function SelectCentrePage() {
       city: "Bengaluru",
       patientCount: 195,
       iconType: "users",
-      iconBg: "bg-sky-100",
+      iconBg: "bg-sky-50",
       iconColor: "text-sky-600",
-      badgeBg: "bg-amber-100",
+      badgeBg: "bg-amber-100/80",
       badgeColor: "text-amber-800 border-amber-200",
       enabledModules: ["autism_emr", "physiotherapy_cp", "speech_audiology", "sensory_ot"],
     },
@@ -108,9 +111,9 @@ export default function SelectCentrePage() {
       city: "Hyderabad",
       patientCount: 240,
       iconType: "child",
-      iconBg: "bg-amber-100",
+      iconBg: "bg-amber-50",
       iconColor: "text-amber-600",
-      badgeBg: "bg-amber-100",
+      badgeBg: "bg-amber-100/80",
       badgeColor: "text-amber-800 border-amber-200",
       enabledModules: ["autism_emr", "physiotherapy_cp", "speech_audiology", "pharmacy"],
     },
@@ -119,13 +122,13 @@ export default function SelectCentrePage() {
       name: "Apollo Child Development & Autism Hub",
       type: "dedicated_autism",
       typeLabel: "DEDICATED AUTISM CENTRE",
-      subscriptionTier: "Enterprise Hospital",
+      subscriptionTier: "Dedicated Autism Centre",
       city: "Chennai",
       patientCount: 180,
       iconType: "heart",
-      iconBg: "bg-rose-100",
-      iconColor: "text-rose-600",
-      badgeBg: "bg-purple-100",
+      iconBg: "bg-rose-50",
+      iconColor: "text-rose-500",
+      badgeBg: "bg-[#F3E8FF]",
       badgeColor: "text-purple-700 border-purple-200",
       enabledModules: ["autism_emr", "aba_logger", "early_intervention", "school_iep"],
     },
@@ -224,10 +227,6 @@ export default function SelectCentrePage() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans relative overflow-x-hidden">
-      {/* Soft Top/Right Ambient Highlighting matching prototype */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-purple-100/30 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-teal-100/20 rounded-full blur-3xl pointer-events-none" />
-
       {/* Top Header matching prototype */}
       <header className="h-16 border-b border-slate-200/80 px-6 flex items-center justify-between bg-white sticky top-0 z-40 shadow-2xs">
         <div className="flex items-center space-x-3">
@@ -243,27 +242,34 @@ export default function SelectCentrePage() {
           </Link>
         </div>
 
-        <div className="flex items-center space-x-4">
-          <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-bold">
+        <div className="flex items-center space-x-3">
+          {/* NDHM & ABHA Verified Badge matching prototype */}
+          <div className="hidden sm:flex items-center space-x-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-bold">
             <ShieldCheck className="w-3.5 h-3.5 text-teal-600 shrink-0" />
             <span>NDHM & ABHA HMIS Verified Directory</span>
           </div>
 
-          <div className="flex items-center space-x-1 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-full text-xs font-bold text-slate-700 cursor-pointer border border-slate-200 transition-colors">
-            <div className="w-5 h-5 rounded-full bg-slate-300 text-slate-700 flex items-center justify-center text-[10px] font-bold">
+          {/* Theme Toggle Sun Button matching prototype */}
+          <button className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center border border-slate-200 transition-colors">
+            <Sun className="w-4 h-4" />
+          </button>
+
+          {/* Profile Avatar Badge matching prototype */}
+          <div className="flex items-center space-x-1 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-full text-xs font-bold text-purple-900 cursor-pointer border border-purple-200 transition-colors">
+            <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px] font-bold">
               DG
             </div>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+            <ChevronDown className="w-3.5 h-3.5 text-purple-600" />
           </div>
         </div>
       </header>
 
-      {/* Main Container - Split-Screen Layout matching prototype */}
+      {/* Main Split-Screen Container matching prototype */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
         
         {/* LEFT COLUMN (60% / 7 cols): Rehabilitation Facility Directory */}
         <div className="lg:col-span-7 space-y-5">
-          {/* Header Banner & Illustration matching prototype */}
+          {/* Header Banner & Hospital Graphic matching prototype */}
           <div className="flex items-start justify-between">
             <div className="space-y-1.5">
               <div className="inline-flex items-center space-x-1.5 px-3 py-0.5 rounded-full bg-purple-100 border border-purple-200 text-purple-800 text-[10px] font-extrabold uppercase tracking-wider">
@@ -273,20 +279,20 @@ export default function SelectCentrePage() {
               <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
                 Rehabilitation Facility Directory
               </h1>
-              <p className="text-xs text-slate-500 font-medium max-w-lg">
+              <p className="text-xs text-slate-500 font-medium max-w-lg leading-relaxed">
                 Search and select your healthcare facility to load pre-allocated credentials, patient rosters & financial ledgers.
               </p>
             </div>
 
-            {/* Stylized Purple Map Pin Graphic matching prototype */}
-            <div className="hidden sm:flex items-center justify-center w-20 h-20 rounded-3xl bg-purple-100/60 border border-purple-200 relative shrink-0">
-              <div className="w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center shadow-md">
-                <Building2 className="w-5 h-5" />
+            {/* Stylized Medical Hospital Graphic matching prototype */}
+            <div className="hidden sm:flex items-center justify-center w-20 h-20 rounded-3xl bg-teal-50 border border-teal-200 relative shrink-0 shadow-2xs">
+              <div className="w-10 h-10 rounded-full bg-[#00A896] text-white flex items-center justify-center shadow-md">
+                <Plus className="w-6 h-6 stroke-[3]" />
               </div>
             </div>
           </div>
 
-          {/* Search Input Bar with Filter Icon Button matching prototype */}
+          {/* Search Input Bar with Filter Sliders Icon Button matching prototype */}
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
             <input
@@ -294,15 +300,15 @@ export default function SelectCentrePage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by facility name, city, or HMIS code..."
-              className="w-full bg-white border border-slate-200/90 rounded-2xl py-3 pl-10 pr-12 text-xs font-medium text-slate-900 focus:outline-none focus:border-teal-500 shadow-2xs"
+              className="w-full bg-white border border-slate-200/90 rounded-2xl py-3 pl-10 pr-12 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#00A896] shadow-2xs"
             />
-            <button className="absolute right-2.5 top-2.5 p-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors border border-slate-200">
+            <button className="absolute right-2.5 top-2.5 p-1.5 rounded-xl bg-slate-50 text-slate-600 hover:bg-slate-100 transition-colors border border-slate-200">
               <SlidersHorizontal className="w-4 h-4" />
             </button>
           </div>
 
           {/* FILTER BY Pill Bar matching prototype */}
-          <div className="flex items-center space-x-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">FILTER BY:</span>
             {[
               { id: "All", label: "All Facility Types" },
@@ -313,7 +319,7 @@ export default function SelectCentrePage() {
                 key={pill.id}
                 type="button"
                 onClick={() => setSelectedTypeFilter(pill.id as any)}
-                className={`px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-all ${
+                className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold border transition-all ${
                   selectedTypeFilter === pill.id
                     ? "bg-[#00A896] text-white border-[#00A896] shadow-2xs"
                     : "bg-white text-slate-600 hover:bg-slate-50 border-slate-200"
@@ -322,16 +328,16 @@ export default function SelectCentrePage() {
                 {pill.label}
               </button>
             ))}
-            <button className="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white text-slate-600 border border-slate-200 flex items-center space-x-1">
+            <button className="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-white text-slate-600 border border-slate-200 flex items-center space-x-1">
               <span>More Filters</span>
               <ChevronDown className="w-3 h-3 text-slate-400" />
             </button>
           </div>
 
-          {/* Facility List Header Count matching prototype */}
+          {/* Result Count Line matching prototype */}
           <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 pt-1">
             <span>8 facilities found</span>
-            <span className="text-[10px] text-slate-400 font-normal">Click on a facility to <strong>select context</strong></span>
+            <span className="text-[10px] text-slate-400 font-normal">Click on a facility to <strong className="text-[#00A896]">select context</strong></span>
           </div>
 
           {/* High-Density Facility Cards matching prototype */}
@@ -356,7 +362,7 @@ export default function SelectCentrePage() {
                   )}
 
                   <div className="flex items-start space-x-3.5 pr-8">
-                    {/* Circular Custom Icon matching prototype */}
+                    {/* Circular Icon Container matching prototype */}
                     <div className={`w-11 h-11 rounded-full ${c.iconBg} ${c.iconColor} flex items-center justify-center shrink-0 shadow-2xs`}>
                       {renderFacilityIcon(c.iconType)}
                     </div>
@@ -409,12 +415,14 @@ export default function SelectCentrePage() {
             })}
           </div>
 
-          {/* Pagination Bar matching prototype */}
+          {/* Pagination Controls matching prototype (< 1 2 3 ... 8 >) */}
           <div className="flex items-center justify-center space-x-2 pt-4 text-xs font-bold">
             <button className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-500 flex items-center justify-center hover:bg-slate-50">‹</button>
             <button className="w-8 h-8 rounded-lg bg-[#00A896] text-white flex items-center justify-center">1</button>
             <button className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 flex items-center justify-center hover:bg-slate-50">2</button>
             <button className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 flex items-center justify-center hover:bg-slate-50">3</button>
+            <span className="text-slate-400 font-normal px-1">...</span>
+            <button className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 flex items-center justify-center hover:bg-slate-50">8</button>
             <button className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-500 flex items-center justify-center hover:bg-slate-50">›</button>
           </div>
         </div>
@@ -422,13 +430,13 @@ export default function SelectCentrePage() {
         {/* RIGHT COLUMN (40% / 5 cols): Workstation Login Card matching prototype */}
         <div className="lg:col-span-5 sticky top-20">
           <div className="glass-card rounded-2xl p-6 border border-slate-200/90 bg-white shadow-xl space-y-5">
-            {/* Top Active Context Badge matching prototype */}
+            {/* Active Tenant Context Header matching prototype */}
             <div className="flex items-center space-x-2 text-[#00A896] font-bold text-xs">
               <CheckCircle2 className="w-4 h-4" />
               <span>Active Tenant Context</span>
             </div>
 
-            {/* Selected Facility Box matching prototype */}
+            {/* Selected Clinic Box matching prototype */}
             <div className="p-3.5 rounded-2xl bg-purple-50/50 border border-purple-200/80 flex items-start space-x-3">
               <div className="w-10 h-10 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
                 <Puzzle className="w-5 h-5" />
@@ -443,12 +451,7 @@ export default function SelectCentrePage() {
             </div>
 
             <div className="border-b border-slate-100 pb-2">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-extrabold text-slate-900">Sign in to Workstation</h2>
-                <span className="px-2 py-0.5 bg-slate-100 rounded text-[10px] font-mono font-bold text-slate-600 border border-slate-200">
-                  {selectedCentre.city}
-                </span>
-              </div>
+              <h2 className="text-base font-extrabold text-slate-900">Sign in to Workstation</h2>
             </div>
 
             {errorMessage && (
@@ -538,7 +541,7 @@ export default function SelectCentrePage() {
               </div>
             </div>
 
-            {/* Bottom Security Footer Box matching prototype */}
+            {/* Security Footer Box matching prototype */}
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[10px] text-slate-500 space-y-1 flex items-start space-x-2">
               <Lock className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
               <div>
